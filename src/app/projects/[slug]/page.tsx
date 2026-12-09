@@ -16,8 +16,6 @@ import { getAdjacentProjects, getProjectBySlug, getProjects } from "@/lib/projec
 import { absoluteUrl } from "@/lib/seo";
 import { isValidUrl } from "@/lib/social";
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return getProjects().map((project) => ({ slug: project.slug }));
 }

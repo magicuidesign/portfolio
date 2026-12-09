@@ -66,11 +66,11 @@
   --secondary-foreground: var(--foreground);
   --muted: oklch(0.965 0.001 286);
   --muted-foreground: oklch(0.47 0.006 286);
-  --subtle-foreground: oklch(0.56 0.006 286);
+  --subtle-foreground: oklch(0.5 0.006 286);
   --accent: oklch(0.955 0.002 286);
   --accent-foreground: var(--foreground);
   --brand: oklch(0.53 0.19 256);
-  --success: oklch(0.56 0.13 155);
+  --success: oklch(0.5 0.13 155);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.915 0.003 286);
   --border-strong: oklch(0.85 0.004 286);

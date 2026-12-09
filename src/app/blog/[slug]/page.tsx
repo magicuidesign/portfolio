@@ -13,8 +13,6 @@ import { absoluteUrl } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { mdxComponents } from "@/mdx-components";
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return getPublishedPosts().map((post) => ({ slug: post.slug }));
 }
