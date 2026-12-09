@@ -14,7 +14,9 @@
     "content:build": "content-collections build",
     "typecheck": "content-collections build && tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "content-collections build && vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@content-collections/mdx": "^0.2.2",
@@ -51,6 +53,7 @@
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
     "zod": "^4.3.5"
   },
   "packageManager": "pnpm@11.20.0"
