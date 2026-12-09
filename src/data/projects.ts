@@ -257,7 +257,7 @@ export const projects: readonly CaseStudy[] = [
     decisions: [
       {
         title: "Open-source IPsec with strongSwan",
-        body: "strongSwan provides standards-based IPsec on Linux with full control over configuration, which suits connectivity to remote environments with varied equipment.",
+        body: "strongSwan provides standards-based IPsec on Linux with full control over configuration.",
       },
       {
         title: "Least-privilege network boundaries",

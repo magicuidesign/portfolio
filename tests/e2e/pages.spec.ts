@@ -44,7 +44,7 @@ test.describe("blog", () => {
   }) => {
     const response = await page.goto("/blog");
     expect(response?.status()).toBe(200);
-    await expect(page.getByText("Articles are on the way.")).toBeVisible();
+    await expect(page.getByText("No articles published yet.")).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       "content",
       /noindex/,

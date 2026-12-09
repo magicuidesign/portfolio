@@ -97,7 +97,7 @@ test.describe("mobile navigation", () => {
 
   test("opens, navigates and closes with Escape", async ({ page }) => {
     await page.goto("/");
-    const toggle = page.getByRole("button", { name: "Open menu" });
+    const toggle = page.getByRole("button", { name: "Menu", exact: true });
     await toggle.click();
     const mobileNav = page.getByRole("navigation", { name: "Mobile" });
     await expect(mobileNav).toBeVisible();

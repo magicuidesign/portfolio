@@ -42,7 +42,7 @@ export function MobileNav({ items }: { items: readonly NavItem[] }) {
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label="Menu"
         onClick={() => setOpen((value) => !value)}
         className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
       >

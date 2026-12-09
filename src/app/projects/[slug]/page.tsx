@@ -108,14 +108,12 @@ export default async function CaseStudyPage({ params }: Params) {
           </p>
           <dl className="mt-12 grid gap-8 border-t border-border pt-8 sm:grid-cols-[1fr_2fr]">
             <div>
-              <dt className="eyebrow">Outcome</dt>
+              <dt className="eyebrow">{project.outcome ? "Outcome" : "Discipline"}</dt>
               <dd className="mt-3">
                 {project.outcome ? (
                   <Outcome>{project.outcome}</Outcome>
                 ) : (
-                  <p className="text-sm text-muted-foreground">
-                    Encrypted, private connectivity between cloud and remote environments.
-                  </p>
+                  <p className="text-sm font-medium">{project.discipline}</p>
                 )}
               </dd>
             </div>

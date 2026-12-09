@@ -3,16 +3,17 @@
 # ---------------------------------------------------------------------------
 # Production image for the portfolio (Next.js standalone output).
 #
-#   docker build -t haider-portfolio .
-#   docker run --rm -p 3000:3000 -e NEXT_PUBLIC_SITE_URL=https://example.com haider-portfolio
+#   docker build --build-arg NEXT_PUBLIC_SITE_URL=https://example.com -t haider-portfolio .
+#   docker run --rm -p 3000:3000 haider-portfolio
 #
 # NEXT_PUBLIC_* values are inlined at build time; pass them as build args.
 # ---------------------------------------------------------------------------
 
-ARG NODE_VERSION=24-alpine
+# The base image is pinned by digest for reproducible builds; Dependabot
+# proposes digest updates. Keep the three FROM lines in sync.
 
 # --- deps: install dependencies from the lockfile only -----------------------
-FROM node:${NODE_VERSION} AS deps
+FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS deps
 WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -20,7 +21,7 @@ RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 
 # --- build: compile the application -----------------------------------------
-FROM node:${NODE_VERSION} AS build
+FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS build
 WORKDIR /app
 RUN corepack enable
 ARG NEXT_PUBLIC_SITE_URL
@@ -35,7 +36,7 @@ COPY . .
 RUN pnpm build
 
 # --- runtime: minimal, non-root ----------------------------------------------
-FROM node:${NODE_VERSION} AS runtime
+FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS runtime
 WORKDIR /app
 
 ENV NODE_ENV=production \

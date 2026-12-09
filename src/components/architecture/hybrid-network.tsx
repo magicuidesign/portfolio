@@ -7,7 +7,7 @@ export function HybridNetworkDiagram({ className }: { className?: string }) {
     <DiagramFrame
       className={className}
       title="Secure hybrid connectivity"
-      description="Private subnets in an Amazon VPC reach systems in a remote data center through an encrypted IPsec site-to-site tunnel terminated by a strongSwan gateway on Linux. IAM and role-based access control who can change network configuration."
+      description="Private subnets in an Amazon VPC reach systems in a remote data center through an encrypted IPsec site-to-site tunnel terminated by a strongSwan gateway on Linux. IAM and role-based access control restrict who can change network configuration."
       components={[
         "Amazon VPC private subnets",
         "Application workloads",
@@ -170,7 +170,7 @@ export function HybridNetworkDiagram({ className }: { className?: string }) {
         y={108}
         width={165}
         label="Applications"
-        sublabel="on-premises"
+        sublabel="remote site"
         glyph={Server}
       />
       <Node
@@ -178,7 +178,7 @@ export function HybridNetworkDiagram({ className }: { className?: string }) {
         y={198}
         width={165}
         label="Data services"
-        sublabel="on-premises"
+        sublabel="remote site"
         glyph={Database}
       />
       <text x={560} y={318} className="fill-diagram-label text-[11px]">

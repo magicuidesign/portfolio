@@ -11,12 +11,7 @@ export function HeroSection() {
     <section aria-labelledby="hero-heading" className="relative overflow-hidden">
       <Container className="grid items-center gap-14 pt-16 pb-20 sm:pt-24 sm:pb-28 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pt-28">
         <div>
-          <p className="eyebrow flex items-center gap-2">
-            <span className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full rounded-full bg-success" />
-            </span>
-            {profile.title}
-          </p>
+          <p className="eyebrow">{profile.title}</p>
           <h1
             id="hero-heading"
             className="mt-6 text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-[4.25rem]"

@@ -8,7 +8,7 @@ export const metrics: readonly Metric[] = [
   },
   {
     value: "70%",
-    label: "Faster",
+    label: "Shorter deploys",
     context: "Reduction in infrastructure deployment time",
   },
   {

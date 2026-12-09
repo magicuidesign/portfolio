@@ -58,7 +58,7 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
   }, [children]);
 
   const handleCopy = async () => {
-    const code = preRef.current?.textContent || "";
+    const code = preRef.current?.querySelector("code")?.textContent ?? "";
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
@@ -70,40 +70,36 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
 
   return (
     <div className="group relative overflow-hidden rounded-xl border border-border">
+      {title && (
+        <div className="border-b border-border bg-muted/50 p-3 text-xs font-medium text-foreground">
+          {title}
+        </div>
+      )}
+      <Button
+        onClick={handleCopy}
+        variant="outline"
+        size="icon"
+        className={cn(
+          "absolute right-3 z-10 size-8 cursor-pointer rounded-md border border-border text-primary opacity-100 shadow-none transition-opacity lg:opacity-0 lg:group-focus-within:opacity-100 lg:group-hover:opacity-100",
+          title ? "top-13" : "top-3",
+        )}
+        aria-label={copied ? "Copied" : "Copy code"}
+      >
+        {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+      </Button>
       <pre
         ref={preRef}
         {...props}
-        className={cn("m-0! overflow-x-auto p-0!", props.className)}
+        className={cn("m-0! overflow-x-auto p-3!", props.className)}
       >
-        {title && (
-          <div className="rounded-t-xl border-b border-border bg-muted/50 p-3 text-xs font-medium text-foreground">
-            {title}
-          </div>
+        {html ? (
+          <code
+            className={`shiki ${className}`}
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
+        ) : (
+          children
         )}
-
-        <Button
-          onClick={handleCopy}
-          variant="outline"
-          size="icon"
-          className={cn(
-            "absolute right-3 size-8 cursor-pointer rounded-md border border-border text-primary opacity-100 shadow-none transition-opacity lg:opacity-0 lg:group-hover:opacity-100",
-            title ? "top-13" : "top-3",
-            props.className,
-          )}
-          aria-label="Copy code"
-        >
-          {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-        </Button>
-        {html && (
-          <div className="p-3">
-            <code
-              className={`shiki ${className}`}
-              dangerouslySetInnerHTML={{ __html: html }}
-            />
-          </div>
-        )}
-
-        {!html && <div className="p-4">{children}</div>}
       </pre>
     </div>
   );

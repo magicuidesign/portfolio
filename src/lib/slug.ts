@@ -36,7 +36,10 @@ export function extractHeadings(markdown: string): Heading[] {
   for (const line of withoutCode.split("\n")) {
     const match = line.match(/^(##|###)\s+(.+?)\s*#*\s*$/);
     if (!match) continue;
-    const text = match[2].replace(/[`*_]/g, "").trim();
+    const text = match[2]
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/[`*_]/g, "")
+      .trim();
     headings.push({
       depth: match[1].length as 2 | 3,
       text,

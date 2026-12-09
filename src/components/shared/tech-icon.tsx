@@ -169,8 +169,6 @@ export function hasTechIcon(name: string): boolean {
 interface TechIconProps {
   name: string;
   className?: string;
-  /** Render in the current text color rather than brand color. */
-  monochrome?: boolean;
   /**
    * Absolute placement inside a parent <svg> (architecture diagrams). Uses SVG
    * geometry attributes, because CSS sizing is unreliable on nested <svg>.
@@ -178,12 +176,7 @@ interface TechIconProps {
   position?: { x: number; y: number; size: number };
 }
 
-export function TechIcon({
-  name,
-  className,
-  monochrome = false,
-  position,
-}: TechIconProps) {
+export function TechIcon({ name, className, position }: TechIconProps) {
   const source = ICONS[name] ?? glyph(Blocks);
   const sizing = position ? className : cn("size-4 shrink-0", className);
   const geometry = position
@@ -198,7 +191,7 @@ export function TechIcon({
         aria-hidden
         strokeWidth={1.75}
         className={cn(sizing, !source.color && "text-muted-foreground")}
-        style={!monochrome && source.color ? { color: source.color } : undefined}
+        style={source.color ? { color: source.color } : undefined}
       />
     );
   }
@@ -209,14 +202,12 @@ export function TechIcon({
       {...geometry}
       viewBox="0 0 24 24"
       aria-hidden
-      className={cn(sizing, !monochrome && "text-(--icon-light) dark:text-(--icon-dark)")}
+      className={cn(sizing, "text-(--icon-light) dark:text-(--icon-dark)")}
       style={
-        monochrome
-          ? undefined
-          : ({
-              "--icon-light": `#${hex}`,
-              "--icon-dark": darkModeColor(hex),
-            } as React.CSSProperties)
+        {
+          "--icon-light": `#${hex}`,
+          "--icon-dark": darkModeColor(hex),
+        } as React.CSSProperties
       }
     >
       <use href={`#${symbolId(slug)}`} />

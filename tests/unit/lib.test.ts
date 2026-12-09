@@ -80,4 +80,10 @@ describe("content helpers", () => {
       { depth: 3, text: "Install kubectl", id: "install-kubectl" },
     ]);
   });
+
+  it("uses link text, not the URL, for linked headings", () => {
+    expect(extractHeadings("## Read the [Helm docs](https://helm.sh/docs)\n")).toEqual([
+      { depth: 2, text: "Read the Helm docs", id: "read-the-helm-docs" },
+    ]);
+  });
 });

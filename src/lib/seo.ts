@@ -20,7 +20,7 @@ export function personJsonLd() {
     jobTitle: profile.title,
     description: profile.description,
     url: site.url,
-    email: `mailto:${profile.contact.email}`,
+    email: profile.contact.email,
     telephone: profile.contact.phone,
     address: { "@type": "PostalAddress", addressCountry: "PK" },
     knowsAbout: [

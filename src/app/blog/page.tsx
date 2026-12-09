@@ -35,10 +35,12 @@ export default function BlogPage() {
 
       {posts.length === 0 ? (
         <div className="mt-14 rounded-2xl border border-dashed border-border-strong px-6 py-14 text-center sm:px-12">
-          <p className="text-lg font-semibold tracking-tight">Articles are on the way.</p>
+          <p className="text-lg font-semibold tracking-tight">
+            No articles published yet.
+          </p>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-            In-depth write-ups on production infrastructure are being prepared. In the
-            meantime, the engineering case studies cover the approach behind recent work.
+            The engineering case studies cover the approach behind recent infrastructure
+            work.
           </p>
           <Button asChild variant="outline" className="mt-8">
             <Link href="/#work">
