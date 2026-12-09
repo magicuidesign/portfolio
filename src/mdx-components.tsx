@@ -23,7 +23,7 @@ function anchoredHeading(Tag: "h2" | "h3") {
     const id = slugify(textOf(children));
     return (
       <Tag id={id} className="group scroll-mt-24" {...props}>
-        <a href={`#${id}`} className="no-underline! text-inherit!">
+        <a href={`#${id}`} className="text-inherit! no-underline!">
           {children}
         </a>
       </Tag>
@@ -42,7 +42,10 @@ export const mdxComponents = {
   table: (props: ComponentProps<"table">) => (
     <div className="my-6 overflow-hidden rounded-xl border border-border">
       <div className="w-full overflow-x-auto">
-        <table className="m-0! w-full min-w-full border-separate border-spacing-0" {...props} />
+        <table
+          className="m-0! w-full min-w-full border-separate border-spacing-0"
+          {...props}
+        />
       </div>
     </div>
   ),

@@ -24,10 +24,7 @@ export function SiteHeader({ items }: { items: readonly NavItem[] }) {
         </Link>
         <div className="flex items-center gap-1 md:gap-6">
           <nav aria-label="Primary" className="hidden md:block">
-            <NavLinks
-              items={items}
-              className="flex items-center gap-7 text-[13px]"
-            />
+            <NavLinks items={items} className="flex items-center gap-7 text-[13px]" />
           </nav>
           <ModeToggle />
           <MobileNav items={items} />

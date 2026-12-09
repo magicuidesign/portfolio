@@ -7,13 +7,11 @@ export const principles: readonly Principle[] = [
   },
   {
     title: "Infrastructure as Code",
-    statement:
-      "Infrastructure must be versioned, reviewed, and reproducible.",
+    statement: "Infrastructure must be versioned, reviewed, and reproducible.",
   },
   {
     title: "GitOps",
-    statement:
-      "Version control should define the desired state of infrastructure.",
+    statement: "Version control should define the desired state of infrastructure.",
   },
   {
     title: "Security by design",
@@ -33,8 +31,7 @@ export const principles: readonly Principle[] = [
   },
   {
     title: "Simplicity",
-    statement:
-      "Reduce operational complexity without sacrificing capability.",
+    statement: "Reduce operational complexity without sacrificing capability.",
   },
   {
     title: "Documentation",

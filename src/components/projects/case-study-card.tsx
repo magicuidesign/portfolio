@@ -15,16 +15,21 @@ export function CaseStudyCard({ project }: { project: CaseStudy }) {
           {project.discipline}
         </p>
         <ArrowUpRight
-          className="size-4 text-subtle-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+          className="size-4 text-subtle-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
           aria-hidden
         />
       </div>
       <h3 className="mt-5 text-xl font-semibold tracking-tight">
-        <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:rounded-2xl">
+        <Link
+          href={`/projects/${project.slug}`}
+          className="after:absolute after:inset-0 after:rounded-2xl"
+        >
           {project.title}
         </Link>
       </h3>
-      <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted-foreground">{project.overview}</p>
+      <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted-foreground">
+        {project.overview}
+      </p>
       {project.outcome && <Outcome className="mt-5">{project.outcome}</Outcome>}
       <TechList items={project.technologies} limit={4} className="mt-6" />
     </article>

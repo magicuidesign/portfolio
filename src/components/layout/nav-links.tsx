@@ -18,12 +18,7 @@ function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function NavLinks({
-  items,
-  className,
-  linkClassName,
-  onNavigate,
-}: NavLinksProps) {
+export function NavLinks({ items, className, linkClassName, onNavigate }: NavLinksProps) {
   const pathname = usePathname();
   return (
     <ul className={className}>

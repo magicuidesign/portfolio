@@ -12,7 +12,9 @@
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "content:build": "content-collections build",
-    "typecheck": "content-collections build && tsc --noEmit"
+    "typecheck": "content-collections build && tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@content-collections/mdx": "^0.2.2",
@@ -46,6 +48,8 @@
     "eslint": "^9.39.2",
     "eslint-config-next": "16.1.1",
     "postcss": "^8.5.6",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^5.9.3",
     "zod": "^4.3.5"
   },

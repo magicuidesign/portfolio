@@ -18,7 +18,9 @@ export function PhilosophySection() {
             <p className="font-mono text-xs text-subtle-foreground tabular-nums">
               {String(index + 1).padStart(2, "0")}
             </p>
-            <h3 className="mt-3 text-lg font-semibold tracking-tight">{principle.title}</h3>
+            <h3 className="mt-3 text-lg font-semibold tracking-tight">
+              {principle.title}
+            </h3>
             <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
               {principle.statement}
             </p>

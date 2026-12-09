@@ -17,7 +17,11 @@ export function ContactSection() {
   const socials = getSocialLinks(profile.social);
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="border-t border-border py-24 sm:py-32">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="border-t border-border py-24 sm:py-32"
+    >
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div>
@@ -50,17 +54,27 @@ export function ContactSection() {
                       className="group flex items-center gap-4 py-5"
                     >
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background transition-colors group-hover:border-border-strong">
-                        <Icon className="size-[18px] text-muted-foreground group-hover:text-foreground" strokeWidth={1.75} aria-hidden />
+                        <Icon
+                          className="size-[18px] text-muted-foreground group-hover:text-foreground"
+                          strokeWidth={1.75}
+                          aria-hidden
+                        />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-xs text-subtle-foreground">{channel.label}</span>
-                        <span className="block truncate text-[15px] font-medium sm:text-base">{channel.value}</span>
+                        <span className="block text-xs text-subtle-foreground">
+                          {channel.label}
+                        </span>
+                        <span className="block truncate text-[15px] font-medium sm:text-base">
+                          {channel.value}
+                        </span>
                       </span>
                       <ArrowUpRight
-                        className="size-4 shrink-0 text-subtle-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                        className="size-4 shrink-0 text-subtle-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
                         aria-hidden
                       />
-                      {channel.external && <span className="sr-only">(opens in a new tab)</span>}
+                      {channel.external && (
+                        <span className="sr-only">(opens in a new tab)</span>
+                      )}
                     </a>
                   </li>
                 );
@@ -74,10 +88,18 @@ export function ContactSection() {
                     className="group flex items-center gap-4 py-5"
                   >
                     <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background">
-                      <SocialIcon platform={link.platform} className="size-4 text-muted-foreground group-hover:text-foreground" />
+                      <SocialIcon
+                        platform={link.platform}
+                        className="size-4 text-muted-foreground group-hover:text-foreground"
+                      />
                     </span>
-                    <span className="flex-1 text-[15px] font-medium sm:text-base">{link.label}</span>
-                    <ArrowUpRight className="size-4 text-subtle-foreground group-hover:text-foreground" aria-hidden />
+                    <span className="flex-1 text-[15px] font-medium sm:text-base">
+                      {link.label}
+                    </span>
+                    <ArrowUpRight
+                      className="size-4 text-subtle-foreground group-hover:text-foreground"
+                      aria-hidden
+                    />
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>
                 </li>

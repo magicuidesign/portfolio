@@ -29,7 +29,9 @@ export default function BlogPage() {
     <Container size="narrow" className="py-16 sm:py-24">
       <p className="eyebrow">Writing</p>
       <h1 className="mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Blog</h1>
-      <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted-foreground">{DESCRIPTION}</p>
+      <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted-foreground">
+        {DESCRIPTION}
+      </p>
 
       {posts.length === 0 ? (
         <div className="mt-14 rounded-2xl border border-dashed border-border-strong px-6 py-14 text-center sm:px-12">
@@ -58,7 +60,9 @@ export default function BlogPage() {
                 <h2 className="mt-3 text-xl font-semibold tracking-tight transition-colors group-hover:text-foreground/80">
                   {post.title}
                 </h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{post.summary}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+                  {post.summary}
+                </p>
               </Link>
             </li>
           ))}

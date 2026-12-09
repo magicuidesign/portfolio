@@ -22,7 +22,10 @@ export function TechnologySection() {
       <div className="grid gap-x-12 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
         {techCategories.map((category) => (
           <section key={category.id} aria-labelledby={`tech-${category.id}`}>
-            <h3 id={`tech-${category.id}`} className="text-base font-semibold tracking-tight">
+            <h3
+              id={`tech-${category.id}`}
+              className="text-base font-semibold tracking-tight"
+            >
               {category.title}
             </h3>
             <p className="mt-1 text-sm text-muted-foreground">{category.description}</p>
@@ -33,11 +36,20 @@ export function TechnologySection() {
                   className="flex items-center gap-3 border-b border-border py-2.5 text-sm"
                 >
                   <TechIcon name={tech.name} />
-                  <span className={cn(tech.demonstrated ? "font-medium text-foreground" : "text-muted-foreground")}>
+                  <span
+                    className={cn(
+                      tech.demonstrated
+                        ? "font-medium text-foreground"
+                        : "text-muted-foreground",
+                    )}
+                  >
                     {tech.name}
                   </span>
                   {tech.demonstrated && (
-                    <span className="ml-auto flex items-center" title="Demonstrated in case studies">
+                    <span
+                      className="ml-auto flex items-center"
+                      title="Demonstrated in case studies"
+                    >
                       <span className="size-1.5 rounded-full bg-brand" aria-hidden />
                       <span className="sr-only">(demonstrated in case studies)</span>
                     </span>

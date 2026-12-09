@@ -55,7 +55,10 @@ export function DiagramFrame({
           <span className="hidden sm:inline"> architecture</span>
         </p>
       </div>
-      <p className="border-b border-border px-4 py-2 text-[11px] text-subtle-foreground md:hidden" aria-hidden>
+      <p
+        className="border-b border-border px-4 py-2 text-[11px] text-subtle-foreground md:hidden"
+        aria-hidden
+      >
         Swipe to explore the full diagram →
       </p>
       <div
@@ -81,8 +84,7 @@ export function DiagramFrame({
       <figcaption className="border-t border-border px-4 py-3 text-xs leading-relaxed text-muted-foreground sm:px-5">
         {caption ?? description}{" "}
         <span className="text-subtle-foreground">
-          Illustrative of the implementation approach, not an exact production
-          topology.
+          Illustrative of the implementation approach, not an exact production topology.
         </span>
       </figcaption>
     </figure>
@@ -226,11 +228,7 @@ export function Node({
         {label}
       </text>
       {sublabel && (
-        <text
-          x={textX}
-          y={cy + 13}
-          className="fill-diagram-label text-[11px]"
-        >
+        <text x={textX} y={cy + 13} className="fill-diagram-label text-[11px]">
           {sublabel}
         </text>
       )}
@@ -291,12 +289,8 @@ export function Edge({
           strokeLinecap="round"
         />
       )}
-      {arrow !== "none" && (
-        <Arrowhead from={beforeEnd} to={end} highlight={flow} />
-      )}
-      {arrow === "both" && (
-        <Arrowhead from={afterStart} to={start} highlight={flow} />
-      )}
+      {arrow !== "none" && <Arrowhead from={beforeEnd} to={end} highlight={flow} />}
+      {arrow === "both" && <Arrowhead from={afterStart} to={start} highlight={flow} />}
       {label && <EdgeLabel point={labelPoint} text={label} />}
     </g>
   );

@@ -70,8 +70,7 @@ export const projects: readonly CaseStudy[] = [
       "Rate limiting and bot mitigation in front of application workloads.",
       "Declarative, reviewable cluster state with drift detection.",
     ],
-    outcome:
-      "Enabled zero-downtime rolling updates and automated pod autoscaling.",
+    outcome: "Enabled zero-downtime rolling updates and automated pod autoscaling.",
     diagram: "kubernetes-platform",
   },
   {

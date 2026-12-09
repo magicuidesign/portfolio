@@ -6,7 +6,10 @@ import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <Container size="narrow" className="flex min-h-[60vh] flex-col items-start justify-center py-24">
+    <Container
+      size="narrow"
+      className="flex min-h-[60vh] flex-col items-start justify-center py-24"
+    >
       <p className="eyebrow">404 · Not found</p>
       <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
         This route doesn’t resolve.

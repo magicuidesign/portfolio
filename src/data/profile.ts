@@ -6,12 +6,7 @@ export const profile: Profile = {
   title: "Senior DevOps & Platform Engineer",
   yearsOfExperience: "4+",
   location: "Pakistan",
-  specializations: [
-    "Cloud Infrastructure",
-    "Kubernetes",
-    "GitOps",
-    "DevSecOps",
-  ],
+  specializations: ["Cloud Infrastructure", "Kubernetes", "GitOps", "DevSecOps"],
   headline: "Engineering the infrastructure behind modern software.",
   lede: "I design, automate, and operate secure, scalable cloud infrastructure. My work focuses on Kubernetes, infrastructure as code, GitOps, and production reliability across multi-cloud environments.",
   description:

@@ -4,11 +4,7 @@ interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
   size?: "default" | "narrow";
 }
 
-export function Container({
-  className,
-  size = "default",
-  ...props
-}: ContainerProps) {
+export function Container({ className, size = "default", ...props }: ContainerProps) {
   return (
     <div
       className={cn(

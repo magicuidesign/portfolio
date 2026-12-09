@@ -41,7 +41,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       tags: post.tags,
       ...(post.image && { images: [{ url: post.image }] }),
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.summary },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.summary,
+    },
   };
 }
 
@@ -72,8 +76,11 @@ export default async function BlogPostPage({ params }: Params) {
         }}
       />
       <div className="grid gap-12 lg:grid-cols-[1fr_13rem] lg:gap-20">
-        <article className="min-w-0 max-w-3xl">
-          <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
+        <article className="max-w-3xl min-w-0">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
             <ArrowLeft className="size-3.5" aria-hidden />
             All articles
           </Link>
@@ -86,23 +93,34 @@ export default async function BlogPostPage({ params }: Params) {
             <h1 className="mt-4 text-4xl leading-[1.08] font-semibold tracking-[-0.035em] text-balance sm:text-5xl">
               {post.title}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{post.summary}</p>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              {post.summary}
+            </p>
           </header>
-          <div className="prose prose-neutral mt-10 max-w-none text-pretty text-muted-foreground dark:prose-invert prose-p:leading-[1.8]">
+          <div className="prose mt-10 max-w-none text-pretty text-muted-foreground prose-neutral dark:prose-invert prose-p:leading-[1.8]">
             <MDXContent code={post.mdx} components={mdxComponents} />
           </div>
           {post.tags.length > 0 && (
             <ul className="mt-12 flex flex-wrap gap-2" aria-label="Tags">
               {post.tags.map((tag) => (
-                <li key={tag} className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground">
+                <li
+                  key={tag}
+                  className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground"
+                >
                   #{tag}
                 </li>
               ))}
             </ul>
           )}
-          <nav aria-label="More articles" className="mt-14 grid gap-4 border-t border-border pt-10 sm:grid-cols-2">
+          <nav
+            aria-label="More articles"
+            className="mt-14 grid gap-4 border-t border-border pt-10 sm:grid-cols-2"
+          >
             {older ? (
-              <Link href={`/blog/${older.slug}`} className="group flex flex-col gap-1.5 rounded-xl border border-border p-5 hover:border-border-strong">
+              <Link
+                href={`/blog/${older.slug}`}
+                className="group flex flex-col gap-1.5 rounded-xl border border-border p-5 hover:border-border-strong"
+              >
                 <span className="inline-flex items-center gap-1.5 text-xs text-subtle-foreground">
                   <ArrowLeft className="size-3.5" aria-hidden /> Older
                 </span>
@@ -112,7 +130,10 @@ export default async function BlogPostPage({ params }: Params) {
               <span className="hidden sm:block" />
             )}
             {newer && (
-              <Link href={`/blog/${newer.slug}`} className="group flex flex-col gap-1.5 rounded-xl border border-border p-5 text-right hover:border-border-strong sm:items-end">
+              <Link
+                href={`/blog/${newer.slug}`}
+                className="group flex flex-col gap-1.5 rounded-xl border border-border p-5 text-right hover:border-border-strong sm:items-end"
+              >
                 <span className="inline-flex items-center gap-1.5 text-xs text-subtle-foreground">
                   Newer <ArrowRight className="size-3.5" aria-hidden />
                 </span>
@@ -123,7 +144,13 @@ export default async function BlogPostPage({ params }: Params) {
         </article>
         <aside className="hidden lg:block">
           <div className="sticky top-24">
-            <OnThisPage items={post.headings.map((h) => ({ id: h.id, label: h.text, depth: h.depth }))} />
+            <OnThisPage
+              items={post.headings.map((h) => ({
+                id: h.id,
+                label: h.text,
+                depth: h.depth,
+              }))}
+            />
           </div>
         </aside>
       </div>

@@ -3,7 +3,10 @@ import { metrics } from "@/data/metrics";
 
 export function ImpactSection() {
   return (
-    <section aria-labelledby="impact-heading" className="border-t border-border bg-surface">
+    <section
+      aria-labelledby="impact-heading"
+      className="border-t border-border bg-surface"
+    >
       <Container className="py-14 sm:py-16">
         <h2 id="impact-heading" className="eyebrow">
           Engineering impact

@@ -21,12 +21,37 @@ interface Stage {
 
 const STAGES: readonly Stage[] = [
   { name: "Source", detail: "Commit or pull request", tools: "Git", icon: GitBranch },
-  { name: "Build", detail: "Compile and resolve dependencies", tools: "GitHub Actions · Jenkins · Azure DevOps", icon: Hammer },
-  { name: "Test", detail: "Automated test gates", tools: "CI runners", icon: FlaskConical },
-  { name: "Security scan", detail: "Static code analysis gate", tools: "SonarQube", icon: ShieldCheck },
-  { name: "Package", detail: "Immutable, versioned image", tools: "Docker · registry", icon: Package },
+  {
+    name: "Build",
+    detail: "Compile and resolve dependencies",
+    tools: "GitHub Actions · Jenkins · Azure DevOps",
+    icon: Hammer,
+  },
+  {
+    name: "Test",
+    detail: "Automated test gates",
+    tools: "CI runners",
+    icon: FlaskConical,
+  },
+  {
+    name: "Security scan",
+    detail: "Static code analysis gate",
+    tools: "SonarQube",
+    icon: ShieldCheck,
+  },
+  {
+    name: "Package",
+    detail: "Immutable, versioned image",
+    tools: "Docker · registry",
+    icon: Package,
+  },
   { name: "Deploy", detail: "Promote DEV → UAT → PROD", tools: "Argo CD", icon: Boxes },
-  { name: "Monitor", detail: "Verify release health", tools: "Metrics · logs · alerts", icon: Activity },
+  {
+    name: "Monitor",
+    detail: "Verify release health",
+    tools: "Metrics · logs · alerts",
+    icon: Activity,
+  },
 ];
 
 /**
@@ -115,8 +140,8 @@ export function DeliveryPipelineDiagram({ className }: { className?: string }) {
                 Rollback path
               </p>
               <p className="mt-1 text-xs leading-snug text-muted-foreground">
-                If monitoring flags a regression, the deployment reverts to the
-                last known-good, already-tested image version in Git.
+                If monitoring flags a regression, the deployment reverts to the last
+                known-good, already-tested image version in Git.
               </p>
             </div>
           </div>
@@ -124,11 +149,10 @@ export function DeliveryPipelineDiagram({ className }: { className?: string }) {
       </div>
 
       <figcaption className="border-t border-border px-4 py-3 text-xs leading-relaxed text-muted-foreground sm:px-5">
-        Every change follows the same gated path. The image is built once and
-        promoted through environments by Argo CD.{" "}
+        Every change follows the same gated path. The image is built once and promoted
+        through environments by Argo CD.{" "}
         <span className="text-subtle-foreground">
-          Illustrative of the implementation approach, not an exact production
-          topology.
+          Illustrative of the implementation approach, not an exact production topology.
         </span>
       </figcaption>
     </figure>

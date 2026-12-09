@@ -21,7 +21,9 @@ export function HeroSection() {
             id="hero-heading"
             className="mt-6 text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-[4.25rem]"
           >
-            <span className="sr-only">{profile.name}, {profile.title}. </span>
+            <span className="sr-only">
+              {profile.name}, {profile.title}.{" "}
+            </span>
             {profile.headline}
           </h1>
           <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-pretty text-muted-foreground sm:text-lg">

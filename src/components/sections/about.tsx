@@ -18,7 +18,12 @@ const CLOUDS = ["AWS", "Microsoft Azure", "Google Cloud Platform"] as const;
 export function AboutSection() {
   const [lead, ...rest] = profile.about;
   return (
-    <Section id="about" index="01" eyebrow="About" title="Reliable infrastructure, by design.">
+    <Section
+      id="about"
+      index="01"
+      eyebrow="About"
+      title="Reliable infrastructure, by design."
+    >
       <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
         <div className="max-w-2xl space-y-6 text-[17px] leading-[1.75] text-pretty text-muted-foreground">
           <p className="text-xl leading-relaxed text-foreground sm:text-[22px]">{lead}</p>
@@ -43,7 +48,11 @@ export function AboutSection() {
               {CLOUDS.map((name) => (
                 <p key={name} className="flex items-center gap-2.5 font-medium">
                   <TechIcon name={name} />
-                  {name === "Google Cloud Platform" ? "Google Cloud" : name === "Microsoft Azure" ? "Azure" : name}
+                  {name === "Google Cloud Platform"
+                    ? "Google Cloud"
+                    : name === "Microsoft Azure"
+                      ? "Azure"
+                      : name}
                 </p>
               ))}
             </dd>

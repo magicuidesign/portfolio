@@ -33,8 +33,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: project.title,
     description: project.overview,
     alternates: { canonical: url },
-    openGraph: { type: "article", url, title: project.title, description: project.overview },
-    twitter: { card: "summary_large_image", title: project.title, description: project.overview },
+    openGraph: {
+      type: "article",
+      url,
+      title: project.title,
+      description: project.overview,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.overview,
+    },
   };
 }
 
@@ -44,8 +53,12 @@ export default async function CaseStudyPage({ params }: Params) {
   if (!project) notFound();
 
   const { previous, next } = getAdjacentProjects(project.slug);
-  const repository = isValidUrl(project.repositoryUrl) ? project.repositoryUrl : undefined;
-  const documentation = isValidUrl(project.documentationUrl) ? project.documentationUrl : undefined;
+  const repository = isValidUrl(project.repositoryUrl)
+    ? project.repositoryUrl
+    : undefined;
+  const documentation = isValidUrl(project.documentationUrl)
+    ? project.documentationUrl
+    : undefined;
 
   const toc = [
     { id: "challenge", label: "Challenge" },
@@ -99,7 +112,9 @@ export default async function CaseStudyPage({ params }: Params) {
                 {project.outcome ? (
                   <Outcome>{project.outcome}</Outcome>
                 ) : (
-                  <p className="text-sm text-muted-foreground">Encrypted, private connectivity between cloud and remote environments.</p>
+                  <p className="text-sm text-muted-foreground">
+                    Encrypted, private connectivity between cloud and remote environments.
+                  </p>
                 )}
               </dd>
             </div>
@@ -125,14 +140,22 @@ export default async function CaseStudyPage({ params }: Params) {
         </aside>
         <div className="max-w-3xl">
           <CaseStudySection id="challenge" title="Challenge">
-            <p className="text-[17px] leading-[1.75] text-muted-foreground">{project.challenge}</p>
+            <p className="text-[17px] leading-[1.75] text-muted-foreground">
+              {project.challenge}
+            </p>
           </CaseStudySection>
 
           <CaseStudySection id="focus" title="Engineering focus">
             <ul className="grid gap-x-8 sm:grid-cols-2">
               {project.focus.map((item) => (
-                <li key={item} className="flex items-center gap-3 border-b border-border py-3 text-[15px]">
-                  <span className="size-1 shrink-0 rounded-full bg-foreground/50" aria-hidden />
+                <li
+                  key={item}
+                  className="flex items-center gap-3 border-b border-border py-3 text-[15px]"
+                >
+                  <span
+                    className="size-1 shrink-0 rounded-full bg-foreground/50"
+                    aria-hidden
+                  />
                   {item}
                 </li>
               ))}
@@ -146,7 +169,9 @@ export default async function CaseStudyPage({ params }: Params) {
                   <span className="pt-0.5 font-mono text-xs text-subtle-foreground tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <p className="text-[16px] leading-[1.7] text-muted-foreground">{step}</p>
+                  <p className="text-[16px] leading-[1.7] text-muted-foreground">
+                    {step}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -155,9 +180,14 @@ export default async function CaseStudyPage({ params }: Params) {
           <CaseStudySection id="decisions" title="Decisions & trade-offs">
             <dl className="space-y-8">
               {project.decisions.map((decision) => (
-                <div key={decision.title} className="border-l-2 border-border-strong pl-5">
+                <div
+                  key={decision.title}
+                  className="border-l-2 border-border-strong pl-5"
+                >
                   <dt className="font-medium">{decision.title}</dt>
-                  <dd className="mt-2 text-[15px] leading-[1.7] text-muted-foreground">{decision.body}</dd>
+                  <dd className="mt-2 text-[15px] leading-[1.7] text-muted-foreground">
+                    {decision.body}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -166,8 +196,14 @@ export default async function CaseStudyPage({ params }: Params) {
           <CaseStudySection id="security-reliability" title="Security & reliability">
             <ul className="space-y-3">
               {project.securityReliability.map((item) => (
-                <li key={item} className="relative pl-5 text-[15px] leading-relaxed text-muted-foreground">
-                  <span aria-hidden className="absolute top-[0.7em] left-0 h-px w-2.5 bg-border-strong" />
+                <li
+                  key={item}
+                  className="relative pl-5 text-[15px] leading-relaxed text-muted-foreground"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute top-[0.7em] left-0 h-px w-2.5 bg-border-strong"
+                  />
                   {item}
                 </li>
               ))}
@@ -176,14 +212,21 @@ export default async function CaseStudyPage({ params }: Params) {
 
           {project.outcome && (
             <CaseStudySection id="outcome" title="Outcome">
-              <p className="text-2xl font-semibold tracking-tight sm:text-3xl">{project.outcome}</p>
+              <p className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                {project.outcome}
+              </p>
             </CaseStudySection>
           )}
 
           {(repository || documentation) && (
             <div className="flex flex-wrap gap-3 border-t border-border pt-10">
               {repository && (
-                <a href={repository} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full border border-border-strong px-5 text-sm font-medium hover:bg-accent">
+                <a
+                  href={repository}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-border-strong px-5 text-sm font-medium hover:bg-accent"
+                >
                   <SocialIcon platform="github" className="size-4" />
                   Repository
                   <ExternalLink className="size-3.5" aria-hidden />
@@ -191,7 +234,12 @@ export default async function CaseStudyPage({ params }: Params) {
                 </a>
               )}
               {documentation && (
-                <a href={documentation} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full border border-border-strong px-5 text-sm font-medium hover:bg-accent">
+                <a
+                  href={documentation}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-border-strong px-5 text-sm font-medium hover:bg-accent"
+                >
                   <BookOpen className="size-4" aria-hidden />
                   Documentation
                   <ExternalLink className="size-3.5" aria-hidden />
@@ -206,21 +254,35 @@ export default async function CaseStudyPage({ params }: Params) {
       <nav aria-label="More case studies" className="border-t border-border">
         <Container className="grid sm:grid-cols-2">
           {previous ? (
-            <Link href={`/projects/${previous.slug}`} className="group flex flex-col gap-2 border-border py-10 sm:border-r sm:pr-10">
+            <Link
+              href={`/projects/${previous.slug}`}
+              className="group flex flex-col gap-2 border-border py-10 sm:border-r sm:pr-10"
+            >
               <span className="inline-flex items-center gap-1.5 text-xs text-subtle-foreground">
-                <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" aria-hidden />
+                <ArrowLeft
+                  className="size-3.5 transition-transform group-hover:-translate-x-0.5"
+                  aria-hidden
+                />
                 Previous · {previous.index}
               </span>
-              <span className="text-lg font-semibold tracking-tight">{previous.title}</span>
+              <span className="text-lg font-semibold tracking-tight">
+                {previous.title}
+              </span>
             </Link>
           ) : (
             <span className="hidden sm:block" />
           )}
           {next && (
-            <Link href={`/projects/${next.slug}`} className="group flex flex-col gap-2 border-t border-border py-10 sm:items-end sm:border-t-0 sm:pl-10 sm:text-right">
+            <Link
+              href={`/projects/${next.slug}`}
+              className="group flex flex-col gap-2 border-t border-border py-10 sm:items-end sm:border-t-0 sm:pl-10 sm:text-right"
+            >
               <span className="inline-flex items-center gap-1.5 text-xs text-subtle-foreground">
                 Next · {next.index}
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                <ArrowRight
+                  className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden
+                />
               </span>
               <span className="text-lg font-semibold tracking-tight">{next.title}</span>
             </Link>
