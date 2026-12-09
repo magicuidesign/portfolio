@@ -171,16 +171,30 @@ interface TechIconProps {
   className?: string;
   /** Render in the current text color rather than brand color. */
   monochrome?: boolean;
+  /**
+   * Absolute placement inside a parent <svg> (architecture diagrams). Uses SVG
+   * geometry attributes, because CSS sizing is unreliable on nested <svg>.
+   */
+  position?: { x: number; y: number; size: number };
 }
 
-export function TechIcon({ name, className, monochrome = false }: TechIconProps) {
+export function TechIcon({
+  name,
+  className,
+  monochrome = false,
+  position,
+}: TechIconProps) {
   const source = ICONS[name] ?? glyph(Blocks);
-  const sizing = cn("size-4 shrink-0", className);
+  const sizing = position ? className : cn("size-4 shrink-0", className);
+  const geometry = position
+    ? { x: position.x, y: position.y, width: position.size, height: position.size }
+    : {};
 
   if (source.kind === "glyph") {
     const Icon = source.icon;
     return (
       <Icon
+        {...geometry}
         aria-hidden
         strokeWidth={1.75}
         className={cn(sizing, !source.color && "text-muted-foreground")}
@@ -189,9 +203,10 @@ export function TechIcon({ name, className, monochrome = false }: TechIconProps)
     );
   }
 
-  const { hex, path } = source.icon;
+  const { hex, slug } = source.icon;
   return (
     <svg
+      {...geometry}
       viewBox="0 0 24 24"
       aria-hidden
       className={cn(sizing, !monochrome && "text-(--icon-light) dark:text-(--icon-dark)")}
@@ -204,7 +219,32 @@ export function TechIcon({ name, className, monochrome = false }: TechIconProps)
             } as React.CSSProperties)
       }
     >
-      <path fill="currentColor" d={path} />
+      <use href={`#${symbolId(slug)}`} />
+    </svg>
+  );
+}
+
+function symbolId(slug: string): string {
+  return `tech-icon-${slug}`;
+}
+
+/**
+ * Every brand mark rendered once as an SVG <symbol>. TechIcon references these
+ * with <use>, so a logo repeated across sections and diagrams ships once per
+ * page instead of once per occurrence. Rendered once in the root layout.
+ */
+export function TechIconSprite() {
+  const brands = new Map<string, SimpleIcon>();
+  for (const source of Object.values(ICONS)) {
+    if (source.kind === "brand") brands.set(source.icon.slug, source.icon);
+  }
+  return (
+    <svg aria-hidden width="0" height="0" className="absolute size-0 overflow-hidden">
+      {[...brands.values()].map((icon) => (
+        <symbol key={icon.slug} id={symbolId(icon.slug)} viewBox="0 0 24 24">
+          <path fill="currentColor" d={icon.path} />
+        </symbol>
+      ))}
     </svg>
   );
 }

@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SkipLink } from "@/components/layout/skip-link";
 import { JsonLd } from "@/components/shared/json-ld";
+import { TechIconSprite } from "@/components/shared/tech-icon";
 import { ThemeProvider } from "@/components/theme-provider";
 import { profile } from "@/data/profile";
 import { site } from "@/data/site";
@@ -17,13 +18,15 @@ import "./globals.css";
 const geistSans = Geist({
   subsets: ["latin"],
   variable: "--font-geist-sans",
-  display: "swap",
+  display: "optional",
 });
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
   display: "swap",
+  // Only used for small labels; not worth competing with the hero for bandwidth.
+  preload: false,
 });
 
 const title = `${profile.name} · ${profile.title}`;
@@ -114,6 +117,7 @@ export default function RootLayout({
           </main>
           <SiteFooter />
         </ThemeProvider>
+        <TechIconSprite />
       </body>
     </html>
   );
