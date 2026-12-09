@@ -19,11 +19,7 @@ function Icon({
   y: number;
   size?: number;
 }) {
-  return (
-    <svg x={x} y={y} width={size} height={size}>
-      <TechIcon name={name} className="size-full" />
-    </svg>
-  );
+  return <TechIcon name={name} position={{ x, y, size }} />;
 }
 
 /**

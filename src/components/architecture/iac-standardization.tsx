@@ -80,7 +80,8 @@ export function IacStandardizationDiagram({ className }: { className?: string })
           y={72 + i * 64}
           width={160}
           height={48}
-          label={`module "${name}"`}
+          label={name}
+          sublabel="terraform module"
           icon="Reusable Infrastructure Modules"
         />
       ))}

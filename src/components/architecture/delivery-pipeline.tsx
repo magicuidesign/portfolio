@@ -138,6 +138,9 @@ export function DeliveryPipelineDiagram({ className }: { className?: string }) {
               <p className="flex items-center gap-2 text-sm font-medium">
                 <Undo2 className="size-4 text-brand" strokeWidth={1.75} aria-hidden />
                 Rollback path
+                <span className="font-mono text-[10.5px] font-normal text-subtle-foreground">
+                  07 Monitor → 06 Deploy
+                </span>
               </p>
               <p className="mt-1 text-xs leading-snug text-muted-foreground">
                 If monitoring flags a regression, the deployment reverts to the last

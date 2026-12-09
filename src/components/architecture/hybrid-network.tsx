@@ -124,7 +124,7 @@ export function HybridNetworkDiagram({ className }: { className?: string }) {
         x={55}
         y={108}
         width={175}
-        label="Application workloads"
+        label="Workloads"
         sublabel="no public exposure"
         glyph={Boxes}
       />
@@ -169,7 +169,7 @@ export function HybridNetworkDiagram({ className }: { className?: string }) {
         x={740}
         y={108}
         width={165}
-        label="Internal applications"
+        label="Applications"
         sublabel="on-premises"
         glyph={Server}
       />

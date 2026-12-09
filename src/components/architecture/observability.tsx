@@ -50,8 +50,8 @@ export function ObservabilityDiagram({ className }: { className?: string }) {
       />
       <Edge
         points={[
-          [232, 92],
-          [232, 352],
+          [232, 98],
+          [232, 336],
         ]}
         arrow="none"
       />
@@ -101,8 +101,6 @@ export function ObservabilityDiagram({ className }: { className?: string }) {
           [715, 138],
         ]}
         flow
-        label="alert rules"
-        labelAt={[680, 116]}
       />
       <Edge
         points={[

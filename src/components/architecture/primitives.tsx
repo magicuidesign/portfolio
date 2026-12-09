@@ -137,11 +137,7 @@ export function Boundary({
         strokeWidth={1}
         strokeDasharray={variant === "dashed" ? "5 5" : undefined}
       />
-      {icon && (
-        <svg x={x + 13} y={y + 11} width={15} height={15}>
-          <TechIcon name={icon} className="size-full" />
-        </svg>
-      )}
+      {icon && <TechIcon name={icon} position={{ x: x + 13, y: y + 11, size: 15 }} />}
       <text
         x={textX}
         y={y + 23}
@@ -205,20 +201,17 @@ export function Node({
         )}
         strokeWidth={emphasis ? 1.25 : 1}
       />
-      {hasIcon && (
-        <svg x={x + 12} y={cy - 9} width={18} height={18}>
-          {icon ? (
-            <TechIcon name={icon} className="size-full" />
-          ) : (
-            Glyph && (
-              <Glyph
-                className="size-full text-diagram-label"
-                strokeWidth={1.75}
-                aria-hidden
-              />
-            )
-          )}
-        </svg>
+      {icon && <TechIcon name={icon} position={{ x: x + 12, y: cy - 9, size: 18 }} />}
+      {!icon && Glyph && (
+        <Glyph
+          x={x + 12}
+          y={cy - 9}
+          width={18}
+          height={18}
+          className="text-diagram-label"
+          strokeWidth={1.75}
+          aria-hidden
+        />
       )}
       <text
         x={textX}

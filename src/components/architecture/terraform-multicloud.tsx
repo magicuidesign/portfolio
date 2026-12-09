@@ -28,22 +28,13 @@ export function TerraformMultiCloudDiagram({ className }: { className?: string }
         label="Reusable modules"
         icon="Terraform"
       />
-      <Boundary
-        x={620}
-        y={24}
-        width={320}
-        height={170}
-        label="AWS"
-        sublabel="per-environment accounts"
-        icon="AWS"
-      />
+      <Boundary x={620} y={24} width={320} height={170} label="AWS" icon="AWS" />
       <Boundary
         x={620}
         y={226}
         width={320}
         height={170}
         label="Azure"
-        sublabel="per-environment subscriptions"
         icon="Microsoft Azure"
       />
 
@@ -106,8 +97,8 @@ export function TerraformMultiCloudDiagram({ className }: { className?: string }
         x={210}
         y={300}
         width={150}
-        label="Environment config"
-        sublabel="dev · uat · prod"
+        label="Environments"
+        sublabel="per-env tfvars"
         glyph={SlidersHorizontal}
       />
 
@@ -118,7 +109,8 @@ export function TerraformMultiCloudDiagram({ className }: { className?: string }
           y={64 + i * 78}
           width={140}
           height={48}
-          label={`module "${name}"`}
+          label={name}
+          sublabel="terraform module"
           icon="Reusable Infrastructure Modules"
         />
       ))}
