@@ -16,6 +16,9 @@ import { getAdjacentProjects, getProjectBySlug, getProjects } from "@/lib/projec
 import { absoluteUrl } from "@/lib/seo";
 import { isValidUrl } from "@/lib/social";
 
+// Only prebuilt slugs exist; anything else is a static 404 with no runtime render.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getProjects().map((project) => ({ slug: project.slug }));
 }

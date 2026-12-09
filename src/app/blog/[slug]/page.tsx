@@ -13,6 +13,9 @@ import { absoluteUrl } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { mdxComponents } from "@/mdx-components";
 
+// Only prebuilt slugs exist; anything else is a static 404 with no runtime render.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getPublishedPosts().map((post) => ({ slug: post.slug }));
 }

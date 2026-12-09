@@ -1,4 +1,29 @@
+# Dependencies allowed to run install scripts (pnpm blocks all others).
 allowBuilds:
-  esbuild: true
-  sharp: true
-  unrs-resolver: true
+  esbuild: true # content-collections compiles MDX with esbuild
+  sharp: true # Next.js image optimization
+  unrs-resolver: true # eslint-plugin-import resolver
+
+# Security patches for transitive dependencies, kept within each package's
+# major version so behavior is unchanged.
+overrides:
+  "yaml@>=2.0.0 <2.8.3": "^2.8.3"
+  "js-yaml@>=3.0.0 <3.15.2": "^3.15.2"
+  "browserslist@<4.28.7": "^4.28.7"
+  "@babel/core@<7.29.1": "^7.29.1"
+
+# Accepted audit exceptions. Each is reachable only at BUILD time via
+# @content-collections/mdx -> mdx-bundler, processes repository-owned content
+# only, and has no fix within the dependency's supported major version.
+# Review whenever @content-collections/mdx is upgraded.
+auditConfig:
+  ignoreGhsas:
+    # toml@3 (remark-mdx-frontmatter): only parses TOML front matter; posts use YAML.
+    - GHSA-82x6-q7mm-w9cf
+    - GHSA-v5mp-jgw5-2x6j
+    - GHSA-4qx8-w7c3-pj3p
+    - GHSA-9j65-hcg3-gc64
+    - GHSA-9qmh-m7c6-f92p
+    - GHSA-h895-cgqg-jf52
+    # uuid@9 (mdx-bundler): affects v3/v5/v6 with a caller-supplied buffer, unused here.
+    - GHSA-w5hq-g745-h8pq
