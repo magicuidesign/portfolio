@@ -22,11 +22,12 @@ export function readingTime(text: string): number {
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
 
-export interface Heading {
+// A type alias (not an interface) so content-collections can verify it is serializable.
+export type Heading = {
   depth: 2 | 3;
   text: string;
   id: string;
-}
+};
 
 /** Extracts h2/h3 headings from markdown, ignoring fenced code blocks. */
 export function extractHeadings(markdown: string): Heading[] {

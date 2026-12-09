@@ -1,193 +1,132 @@
-import { allPosts } from "content-collections";
-import { formatDate } from "@/lib/utils";
-import { DATA } from "@/data/resume";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { MDXContent } from "@content-collections/mdx/react";
-import { mdxComponents } from "@/mdx-components";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { notFound } from "next/navigation";
 
-function getSortedPosts() {
-  return [...allPosts].sort((a, b) => {
-    if (new Date(a.publishedAt) > new Date(b.publishedAt)) {
-      return -1;
-    }
-    return 1;
-  });
+import { Container } from "@/components/layout/container";
+import { OnThisPage } from "@/components/projects/on-this-page";
+import { JsonLd } from "@/components/shared/json-ld";
+import { profile } from "@/data/profile";
+import { getPostBySlug, getPublishedPosts } from "@/lib/content";
+import { absoluteUrl } from "@/lib/seo";
+import { formatDate } from "@/lib/utils";
+import { mdxComponents } from "@/mdx-components";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getPublishedPosts().map((post) => ({ slug: post.slug }));
 }
 
-export async function generateStaticParams() {
-  return allPosts.map((post) => ({
-    slug: post._meta.path.replace(/\.mdx$/, ""),
-  }));
-}
+type Params = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{
-    slug: string;
-  }>;
-}): Promise<Metadata | undefined> {
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const post = allPosts.find((p) => p._meta.path.replace(/\.mdx$/, "") === slug);
-
-  if (!post) {
-    return undefined;
-  }
-
-  let {
-    title,
-    publishedAt: publishedTime,
-    summary: description,
-    image,
-  } = post;
-
+  const post = getPostBySlug(slug);
+  if (!post) return {};
+  const url = `/blog/${post.slug}`;
   return {
-    title,
-    description,
+    title: post.title,
+    description: post.summary,
+    alternates: { canonical: url },
     openGraph: {
-      title,
-      description,
       type: "article",
-      publishedTime,
-      url: `${DATA.url}/blog/${slug}`,
-      ...(image && {
-        images: [
-          {
-            url: `${DATA.url}${image}`,
-          },
-        ],
-      }),
+      url,
+      title: post.title,
+      description: post.summary,
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt,
+      authors: [profile.name],
+      tags: post.tags,
+      ...(post.image && { images: [{ url: post.image }] }),
     },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      ...(image && {
-        images: [`${DATA.url}${image}`],
-      }),
-    },
+    twitter: { card: "summary_large_image", title: post.title, description: post.summary },
   };
 }
 
-export default async function Blog({
-  params,
-}: {
-  params: Promise<{
-    slug: string;
-  }>;
-}) {
+export default async function BlogPostPage({ params }: Params) {
   const { slug } = await params;
-  const sortedPosts = getSortedPosts();
-  const currentIndex = sortedPosts.findIndex(
-    (p) => p._meta.path.replace(/\.mdx$/, "") === slug
-  );
-  const post = sortedPosts[currentIndex];
+  const posts = getPublishedPosts();
+  const index = posts.findIndex((post) => post.slug === slug);
+  const post = posts[index];
+  if (!post) notFound();
 
-  if (!post) {
-    notFound();
-  }
-
-  const previousPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null;
-  const nextPost = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] : null;
-
-  const getSlug = (post: (typeof sortedPosts)[0]) =>
-    post._meta.path.replace(/\.mdx$/, "");
-
-  const jsonLdContent = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
-    description: post.summary,
-    image: post.image
-      ? `${DATA.url}${post.image}`
-      : `${DATA.url}/blog/${slug}/opengraph-image`,
-    url: `${DATA.url}/blog/${slug}`,
-    author: {
-      "@type": "Person",
-      name: DATA.name,
-    },
-  }).replace(/</g, "\\u003c");
+  const newer = index > 0 ? posts[index - 1] : undefined;
+  const older = index < posts.length - 1 ? posts[index + 1] : undefined;
 
   return (
-    <section id="blog">
-      <script
-        type="application/ld+json"
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{
-          __html: jsonLdContent,
+    <Container className="py-14 sm:py-20">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.summary,
+          datePublished: post.publishedAt,
+          dateModified: post.updatedAt ?? post.publishedAt,
+          url: absoluteUrl(`/blog/${post.slug}`),
+          articleSection: post.category,
+          keywords: post.tags.join(", "),
+          author: { "@type": "Person", name: profile.name, url: absoluteUrl("/") },
         }}
       />
-      <div className="flex justify-start gap-4 items-center">
-        <Link href="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1 inline-flex items-center gap-1 mb-6 group" aria-label="Back to Blog">
-          <ChevronLeft className="size-3 group-hover:-translate-x-px transition-transform" />
-          Back to Blog
-        </Link>
-      </div>
-      <div className="flex flex-col gap-4">
-        <h1 className="title font-semibold text-3xl md:text-4xl tracking-tighter leading-tight">
-          {post.title}
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {formatDate(post.publishedAt)}
-        </p>
-      </div>
-      <div className="my-6 flex w-full items-center">
-        <div
-          className="flex-1 h-px bg-border"
-          style={{
-            maskImage:
-              "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
-            WebkitMaskImage:
-              "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
-          }}
-        />
-      </div>
-      <article className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-        <MDXContent code={post.mdx} components={mdxComponents} />
-      </article>
-
-      <nav className="mt-12 pt-8 max-w-2xl">
-        <div className="flex flex-col sm:flex-row justify-between gap-4">
-          {previousPost ? (
-            <Link
-              href={`/blog/${getSlug(previousPost)}`}
-              className="group flex-1 flex flex-col gap-1 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors"
-            >
-              <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                <ChevronLeft className="size-3" />
-                Previous
-              </span>
-              <span className="text-sm font-medium group-hover:text-foreground transition-colors whitespace-normal wrap-break-word">
-                {previousPost.title}
-              </span>
-            </Link>
-          ) : (
-            <div className="hidden sm:block flex-1" />
+      <div className="grid gap-12 lg:grid-cols-[1fr_13rem] lg:gap-20">
+        <article className="min-w-0 max-w-3xl">
+          <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <ArrowLeft className="size-3.5" aria-hidden />
+            All articles
+          </Link>
+          <header className="mt-10 border-b border-border pb-10">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-subtle-foreground">
+              <span className="font-medium text-brand">{post.category}</span>
+              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+              <span>{post.readingTime} min read</span>
+            </p>
+            <h1 className="mt-4 text-4xl leading-[1.08] font-semibold tracking-[-0.035em] text-balance sm:text-5xl">
+              {post.title}
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{post.summary}</p>
+          </header>
+          <div className="prose prose-neutral mt-10 max-w-none text-pretty text-muted-foreground dark:prose-invert prose-p:leading-[1.8]">
+            <MDXContent code={post.mdx} components={mdxComponents} />
+          </div>
+          {post.tags.length > 0 && (
+            <ul className="mt-12 flex flex-wrap gap-2" aria-label="Tags">
+              {post.tags.map((tag) => (
+                <li key={tag} className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground">
+                  #{tag}
+                </li>
+              ))}
+            </ul>
           )}
-
-          {nextPost ? (
-            <Link
-              href={`/blog/${getSlug(nextPost)}`}
-              className="group flex-1 flex flex-col gap-1 p-4 rounded-lg border border-border hover:bg-accent/50 transition-colors text-right"
-            >
-              <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
-                Next
-                <ChevronRight className="size-3" />
-              </span>
-              <span className="text-sm font-medium group-hover:text-foreground transition-colors whitespace-normal wrap-break-word">
-                {nextPost.title}
-              </span>
-            </Link>
-          ) : (
-            <div className="hidden sm:block flex-1" />
-          )}
-        </div>
-      </nav>
-    </section>
+          <nav aria-label="More articles" className="mt-14 grid gap-4 border-t border-border pt-10 sm:grid-cols-2">
+            {older ? (
+              <Link href={`/blog/${older.slug}`} className="group flex flex-col gap-1.5 rounded-xl border border-border p-5 hover:border-border-strong">
+                <span className="inline-flex items-center gap-1.5 text-xs text-subtle-foreground">
+                  <ArrowLeft className="size-3.5" aria-hidden /> Older
+                </span>
+                <span className="font-medium">{older.title}</span>
+              </Link>
+            ) : (
+              <span className="hidden sm:block" />
+            )}
+            {newer && (
+              <Link href={`/blog/${newer.slug}`} className="group flex flex-col gap-1.5 rounded-xl border border-border p-5 text-right hover:border-border-strong sm:items-end">
+                <span className="inline-flex items-center gap-1.5 text-xs text-subtle-foreground">
+                  Newer <ArrowRight className="size-3.5" aria-hidden />
+                </span>
+                <span className="font-medium">{newer.title}</span>
+              </Link>
+            )}
+          </nav>
+        </article>
+        <aside className="hidden lg:block">
+          <div className="sticky top-24">
+            <OnThisPage items={post.headings.map((h) => ({ id: h.id, label: h.text, depth: h.depth }))} />
+          </div>
+        </aside>
+      </div>
+    </Container>
   );
 }

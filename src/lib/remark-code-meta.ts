@@ -1,31 +1,28 @@
-export function remarkCodeMeta() {
-    return (tree: any) => {
-        const walk = (node: any) => {
-            if (!node || typeof node !== "object") return;
-
-            if (node.type === "code") {
-                const meta: string | undefined = node.meta;
-                if (meta) {
-                    node.data ||= {};
-                    node.data.hProperties ||= {};
-
-                    node.data.hProperties["data-meta"] = meta;
-
-                    const titleMatch = meta.match(/title="([^"]+)"/);
-                    if (titleMatch?.[1]) {
-                        node.data.hProperties["data-title"] = titleMatch[1];
-                    }
-                }
-            }
-
-            const children = node.children;
-            if (Array.isArray(children)) {
-                for (const child of children) walk(child);
-            }
-        };
-
-        walk(tree);
-    };
+interface MdastNode {
+  type?: string;
+  meta?: string | null;
+  data?: { hProperties?: Record<string, unknown> };
+  children?: MdastNode[];
 }
 
-
+/**
+ * Exposes fenced code block metadata (e.g. ```ts title="main.tf") as data
+ * attributes so the CodeBlock component can render a filename header.
+ */
+export function remarkCodeMeta() {
+  return (tree: MdastNode) => {
+    const walk = (node: MdastNode) => {
+      if (node.type === "code" && node.meta) {
+        node.data ??= {};
+        node.data.hProperties ??= {};
+        node.data.hProperties["data-meta"] = node.meta;
+        const titleMatch = node.meta.match(/title="([^"]+)"/);
+        if (titleMatch?.[1]) {
+          node.data.hProperties["data-title"] = titleMatch[1];
+        }
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+}

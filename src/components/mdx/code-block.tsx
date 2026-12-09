@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, type ComponentProps } from "react";
 import { Copy, Check } from "lucide-react";
 import { Button } from "../ui/button";
-import { codeToHtml } from "shiki/bundle/web";
+import { type BundledLanguage, bundledLanguages, codeToHtml } from "shiki/bundle/web";
 import { cn } from "@/lib/utils";
 
 type CodeBlockProps = ComponentProps<"pre">;
@@ -33,8 +33,9 @@ export function CodeBlock({ children, ...props }: CodeBlockProps) {
     const nextTitle = codeEl.getAttribute("data-title");
     const nextClassName = codeEl.className || "";
 
+    const supported = lang in bundledLanguages;
     void codeToHtml(codeText, {
-      lang: lang as any,
+      lang: supported ? (lang as BundledLanguage) : "text",
       themes: {
         light: "github-light",
         dark: "github-dark",
