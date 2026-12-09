@@ -1,0 +1,22 @@
+# Keep the build context minimal and free of secrets.
+.git
+.github
+.next
+.content-collections
+node_modules
+coverage
+playwright-report
+test-results
+blob-report
+docs
+tests
+*.md
+!content/**/*.md
+.env
+.env.*
+!.env.example
+.DS_Store
+*.pem
+Dockerfile
+compose.yaml
+.dockerignore
